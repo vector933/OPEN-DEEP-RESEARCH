@@ -1,268 +1,408 @@
-# AI Research Assistant
+# 🔍 AI Research Assistant
 
-An intelligent academic research assistant that I built to help automate the tedious parts of literature review and paper analysis. This project combines multi-agent AI systems with a clean ChatGPT-inspired web interface to search academic databases, analyze research papers, and generate comprehensive reports with proper citations.
+A comprehensive academic research assistant powered by **LangGraph**, **Groq AI**, and multiple academic APIs. Features a modern ChatGPT-like web interface for searching academic papers, uploading research documents for analysis, and generating detailed research reports with proper citations.
 
-## What It Does
+## ✨ Key Features
 
-I've been frustrated with how time-consuming academic research can be - jumping between different paper databases, manually extracting citations, trying to synthesize information from multiple sources. This tool was my attempt to streamline that process.
+### 🌐 **Modern Web Interface**
+- ChatGPT-inspired design with dark/light mode
+- Chat history with rename, delete, and search
+- Compact, aesthetic user interface
+- Real-time markdown rendering
+- Responsive mobile-friendly layout
 
-The system breaks down your research questions into focused sub-tasks, searches multiple academic databases (Semantic Scholar and arXiv), and then synthesizes everything into a well-structured report with proper APA citations. You can also upload research papers (PDFs or Word docs) and ask questions about them directly.
-
-**Key capabilities:**
-- Multi-agent research workflow using LangGraph
-- Academic paper search across Semantic Scholar and arXiv
-- Document upload and intelligent analysis
-- Context-aware conversations (remembers what you discussed)
-- Modern web UI with dark mode support
+### 📚 **Academic Paper Search**
+- **Semantic Scholar** integration for computer science papers
+- **arXiv** integration for preprints and research papers
+- Intelligent paper relevance ranking
 - Automatic citation extraction and formatting
+- APA-style reference generation
 
-## Screenshots
+### 📄 **Document Upload & Analysis**
+- Upload research papers (PDF, DOCX, TXT)
+- Automatic text extraction and processing
+- AI-powered summarization
+- Topic extraction
+- Reference/citation extraction
+- Document authenticity verification (genuineness score)
+- Ask questions about uploaded documents
 
-![Web Interface](./MILESTONE%203/static/screenshot.png)
-*The main chat interface with dark mode enabled*
+### 🤖 **LangGraph Multi-Agent Workflow**
+- **Planner Agent**: Breaks down research queries into sub-tasks
+- **Searcher Agent**: Searches academic databases and synthesizes findings
+- **Writer Agent**: Creates comprehensive, well-cited reports
+- **Conversational Memory**: Context-aware follow-up questions
 
-## Getting Started
-
-### What You'll Need
-
-- Python 3.8 or newer
-- A Groq API key (free tier works fine - grab one at https://console.groq.com/keys)
-- Internet connection for searching papers
-
-### Installation
-
-1. **Clone this repository**
-   ```bash
-   git clone https://github.com/vector933/OPEN-DEEP-RESEARCH.git
-   cd OPEN-DEEP-RESEARCH
-   ```
-
-2. **Navigate to the main application**
-   ```bash
-   cd "MILESTONE 3"
-   ```
-
-3. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
-   
-   If you run into issues with `python-magic-bin`, you might need to install it separately or skip it (it's used for file type detection).
-
-4. **Set up your environment variables**
-   
-   Create a `.env` file in the `MILESTONE 3` directory:
-   ```env
-   GROQ_API_KEY=your_actual_groq_api_key_here
-   ```
-
-5. **Run the application**
-   ```bash
-   python app.py
-   ```
-
-6. **Open your browser**
-   
-   Navigate to http://localhost:5000 and start researching!
-
-## How to Use It
-
-### Basic Research Queries
-
-Just type in your research question like you would ask a person:
-
-- "What are the latest developments in transformer models for NLP?"
-- "How is quantum computing being applied to drug discovery?"
-- "What are the main challenges in climate change modeling?"
-
-The system will automatically break down your query, search relevant papers, and generate a comprehensive report with citations.
-
-### Analyzing Your Own Papers
-
-1. Click the paperclip icon (📎) at the bottom of the chat
-2. Upload a PDF, DOCX, or TXT file
-3. The system will process it and extract key information
-4. You can then ask questions about the document:
-   - "Summarize the methodology used"
-   - "What are the main findings?"
-   - "Extract all the references"
-
-### Managing Conversations
-
-- **New Chat**: Click the "New Chat" button in the sidebar
-- **Rename**: Click the edit icon next to any chat
-- **Delete**: Click the trash icon
-- **Search**: Use the search bar to find past conversations
-
-## Project Structure
-
-```
-OPEN-DEEP-RESEARCH/
-├── MILESTONE 3/              # Main application directory
-│   ├── app.py               # Flask web server & API
-│   ├── database.py          # SQLite operations
-│   ├── document_processor.py # Document upload & analysis
-│   ├── academic_orchestrator.py # LangGraph workflow
-│   ├── workflow.py          # State graph definition
-│   │
-│   ├── planner_agent/       # Query decomposition
-│   ├── searcher_agent/      # Paper search & synthesis
-│   ├── writer_agent/        # Report generation
-│   │
-│   ├── templates/           # HTML templates
-│   ├── static/             # CSS & JavaScript
-│   ├── uploads/            # Uploaded documents (created automatically)
-│   │
-│   ├── requirements.txt    # Python dependencies
-│   └── .env               # Your API keys (create this)
-│
-├── Architecture_diagram.png
-└── README.md              # This file
-```
-
-## How It Works
-
-I implemented this using a multi-agent architecture with LangGraph. Here's the basic flow:
-
-### For Research Queries
-
-```
-Your Question
-    ↓
-[Planner Agent] → Breaks it into 3 focused sub-questions
-    ↓
-[Searcher Agent] → Searches academic databases for each question
-    ↓                Ranks papers by relevance
-    ↓
-[Writer Agent] → Synthesizes everything into one cohesive report
-    ↓
-Final Report with Citations
-```
-
-### For Document Analysis
-
-```
-Upload Document (PDF/DOCX/TXT)
-    ↓
-[Document Processor] → Extracts text
-    ↓                   Generates summary
-    ↓                   Assesses genuineness
-    ↓
-Ask Questions
-    ↓
-[Direct Analysis] → Answers based on document content
-```
-
-## Tech Stack
-
-After trying a few different approaches, I settled on:
-
-**Backend:**
-- **Flask** - Simple and gets the job done
-- **LangGraph** - For orchestrating the multi-agent workflow
-- **LangChain** - Makes working with LLMs much easier
-- **Groq** - Fast inference with Llama 3.3 70B (seriously fast compared to other options I tried)
-- **SQLite** - Lightweight database for chat history
-
-**Frontend:**
-- **Vanilla JavaScript** - Kept it simple, no framework overhead
-- **Marked.js** - For rendering markdown responses
-- **CSS Variables** - Makes theme switching easy
-
-**APIs:**
-- **Semantic Scholar** - Great for computer science papers
-- **arXiv** - Preprint repository with tons of research
-
-## API Endpoints
-
-If you want to integrate this into your own project:
-
-### Chat Management
-- `POST /api/chat/new` - Create new chat
-- `GET /api/chat/list` - Get all chats
-- `GET /api/chat/<id>` - Get specific chat
-- `PUT /api/chat/<id>/rename` - Rename chat
-- `DELETE /api/chat/<id>` - Delete chat
-
-### Research
-- `POST /api/chat/<id>/research` - Submit research query
-
-### Documents
-- `POST /api/chat/<id>/upload` - Upload document
-- `GET /api/chat/<id>/documents` - List documents
-- `GET /api/document/<id>` - Get document details
-- `DELETE /api/document/<id>` - Delete document
-
-## Troubleshooting
-
-**Server won't start?**
-- Make sure port 5000 isn't already in use
-- Check that your `.env` file exists and has a valid `GROQ_API_KEY`
-- Verify all dependencies installed correctly
-
-**Can't reach the page?**
-- Confirm the server is actually running (you should see Flask output in terminal)
-- Try http://127.0.0.1:5000 instead of localhost
-- Check your firewall isn't blocking port 5000
-
-**Document upload fails?**
-- Files must be PDF, DOCX, or TXT format
-- Maximum size is 20MB
-- Make sure the file isn't corrupted
-
-**No search results?**
-- Verify your internet connection
-- Double-check your Groq API key is valid
-- The academic APIs might be temporarily down (happens occasionally)
-
-## What I Learned
-
-Building this taught me a lot about:
-- Designing multi-agent AI systems that actually work reliably
-- The challenges of working with different academic APIs (they all have quirks)
-- Creating intuitive chat interfaces
-- Managing conversation context and history
-- Document processing at scale
-
-The trickiest part was getting the agent coordination right - making sure the planner generates good sub-questions, the searcher finds relevant papers, and the writer synthesizes everything coherently.
-
-## Future Improvements
-
-Some ideas I'm considering:
-- Add more academic databases (PubMed, Google Scholar)
-- Implement collaborative filtering for better paper recommendations
-- Add export to BibTeX/EndNote
-- Support for uploading multiple documents at once
-- Add visualization of citation networks
-- Integration with reference managers
-
-## Contributing
-
-This started as a college project, but I'm open to contributions! If you find bugs or have ideas for improvements:
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
-
-Please keep the code style consistent and add comments where things might be unclear.
-
-## License
-
-MIT License - feel free to use this for your own research or build upon it for your projects.
-
-## Acknowledgments
-
-Huge thanks to:
-- **Groq** for providing fast, free LLM inference
-- **LangChain team** for the excellent framework and documentation
-- **Semantic Scholar** for the academic paper API
-- **arXiv** for making research accessible
-
-This project was developed as part of my coursework to explore multi-agent AI systems and their applications in academic research automation.
+### 💬 **Advanced Chat Features**
+- Persistent conversation history
+- Multi-turn context awareness
+- Markdown-formatted responses
+- Copy and download reports
+- Auto-rename chats based on content
 
 ---
 
-**Questions or issues?** Feel free to open an issue on GitHub or reach out!
+## 🚀 Quick Start
 
-Built with ☕ and probably too many late nights debugging API calls.
+### Prerequisites
+- Python 3.8+
+- Groq API key (free tier available)
+- Internet connection
+
+### 1. Installation
+
+```bash
+cd "MILESTONE 3"
+pip install -r requirements.txt
+```
+
+### 2. Environment Setup
+
+Create a `.env` file in the project root:
+
+```env
+GROQ_API_KEY=your_groq_api_key_here
+```
+
+**Get your Groq API key**: https://console.groq.com/keys
+
+### 3. Run the Application
+
+```bash
+python app.py
+```
+
+Then open your browser to: **http://localhost:5000**
+
+---
+
+## 📁 Project Structure
+
+```
+MILESTONE 3/
+├── app.py                          # Flask web server & API endpoints
+├── database.py                     # SQLite database operations
+├── document_processor.py           # Document upload & processing
+├── academic_orchestrator.py        # LangGraph workflow coordinator
+├── workflow.py                     # LangGraph state graph definition
+├── models.py                       # Pydantic data models
+│
+├── planner_agent/
+│   ├── agent.py                   # Research planning agent
+│   └── prompts.py                 # Planning prompts
+│
+├── searcher_agent/
+│   ├── academic_agent.py          # Academic paper search
+│   ├── agent.py                   # Web search agent
+│   └── prompts.py                 # Search prompts
+│
+├── writer_agent/
+│   ├── agent.py                   # Report writing agent
+│   └── prompts.py                 # Writing prompts
+│
+├── templates/
+│   └── index_v2.html              # Web interface
+│
+├── static/
+│   ├── style_v2.css               # Styling
+│   └── script_v2.js               # Frontend logic
+│
+├── uploads/                        # Uploaded documents (auto-created)
+├── research.db                     # SQLite database (auto-created)
+├── requirements.txt                # Python dependencies
+├── .env                           # Environment variables (create this)
+└── README.md                      # This file
+```
+
+---
+
+## 🎯 How It Works
+
+### Academic Paper Search Mode
+
+When **no documents** are uploaded:
+
+```
+User Query
+    ↓
+┌─────────────────────────┐
+│  Planner Agent          │ → Breaks query into 3 research sub-tasks
+└─────────────────────────┘
+    ↓
+┌─────────────────────────┐
+│  Academic Searcher      │ → Searches Semantic Scholar & arXiv
+│  (runs for each task)   │   Ranks papers by relevance
+└─────────────────────────┘
+    ↓
+┌─────────────────────────┐
+│  Writer Agent           │ → Synthesizes findings into report
+│                         │   Adds proper citations
+└─────────────────────────┘
+    ↓
+Comprehensive Research Report (Markdown)
+```
+
+### Document Analysis Mode
+
+When documents **are uploaded**:
+
+```
+User uploads PDF/DOCX
+    ↓
+┌─────────────────────────┐
+│  Document Processor     │ → Extracts text
+│                         │   Generates summary
+│                         │   Verifies genuineness
+└─────────────────────────┘
+    ↓
+User asks question
+    ↓
+┌─────────────────────────┐
+│  Direct Analysis        │ → Analyzes uploaded document
+│  (Groq LLM)             │   Answers from document content
+└─────────────────────────┘
+    ↓
+Document-based Answer
+```
+
+---
+
+## 💻 Usage Examples
+
+### Web Interface
+
+1. **Start the server**: `python app.py`
+2. **Open browser**: http://localhost:5000
+3. **Ask a question**: "What are the latest developments in quantum computing?"
+4. **Upload a document**: Click 📎 → Select PDF/DOCX → Ask questions about it
+5. **View chat history**: Sidebar shows all your research sessions
+
+### Programmatic Usage
+
+```python
+from dotenv import load_dotenv
+from langchain_groq import ChatGroq
+from academic_orchestrator import AcademicResearchOrchestrator
+import os
+
+load_dotenv()
+
+# Initialize LLM
+llm = ChatGroq(
+    model="llama-3.3-70b-versatile",
+    temperature=0.7,
+    groq_api_key=os.getenv("GROQ_API_KEY")
+)
+
+# Create orchestrator
+orchestrator = AcademicResearchOrchestrator(llm)
+
+# Perform research
+report, papers = orchestrator.research(
+    "What are transformer models in NLP?",
+    verbose=True
+)
+
+print(f"Found {len(papers)} papers")
+print(report)
+```
+
+### Document Processing
+
+```python
+from document_processor import DocumentProcessor
+from langchain_groq import ChatGroq
+
+llm = ChatGroq(model="llama-3.3-70b-versatile")
+processor = DocumentProcessor(llm)
+
+# Process a document
+result = processor.process_document("path/to/paper.pdf")
+
+print(f"Summary: {result['summary']}")
+print(f"Word count: {result['word_count']}")
+print(f"Genuineness score: {result['genuineness']['score']}/10")
+```
+
+---
+
+## 🔧 Configuration
+
+### Environment Variables
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `GROQ_API_KEY` | **Yes** | Groq API key for LLM inference |
+
+### Supported File Types
+
+- **PDF**: Research papers, articles
+- **DOCX**: Microsoft Word documents
+- **TXT**: Plain text files
+
+**Maximum file size**: 20MB
+
+---
+
+## 📊 API Endpoints
+
+### Chat Management
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/chat/new` | POST | Create new chat |
+| `/api/chat/list` | GET | Get all chats |
+| `/api/chat/<id>` | GET | Get chat details |
+| `/api/chat/<id>/rename` | PUT | Rename chat |
+| `/api/chat/<id>` | DELETE | Delete chat |
+
+### Research
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/chat/<id>/research` | POST | Perform research query |
+
+### Document Management
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/chat/<id>/upload` | POST | Upload document |
+| `/api/chat/<id>/documents` | GET | List documents |
+| `/api/document/<id>` | GET | Get document details |
+| `/api/document/<id>` | DELETE | Delete document |
+
+---
+
+## 🌟 Example Queries
+
+### Academic Research
+- "What are the latest breakthroughs in quantum computing in 2024?"
+- "How is climate change affecting global food security?"
+- "What are transformer models in natural language processing?"
+- "Recent advances in CRISPR gene editing techniques"
+
+### Document Analysis (after uploading)
+- "Summarize this paper in 10 sentences"
+- "What are the main topics discussed?"
+- "Extract all cited references"
+- "Is this research paper genuine?"
+- "What methodology was used?"
+
+---
+
+## 🛠️ Tech Stack
+
+### Backend
+- **Flask** - Web framework
+- **LangGraph** - Multi-agent workflow orchestration
+- **LangChain** - LLM framework
+- **Groq** - Fast LLM inference (Llama 3.3 70B)
+- **SQLite** - Lightweight database
+- **PyPDF2** - PDF text extraction
+- **python-docx** - DOCX text extraction
+
+### Frontend
+- **Vanilla JavaScript** - No frameworks, fast and simple
+- **Marked.js** - Markdown rendering
+- **CSS Variables** - Dynamic theming
+
+### APIs
+- **Semantic Scholar** - Academic paper search
+- **arXiv** - Preprint repository
+
+---
+
+## 📝 Features in Detail
+
+### 🎨 UI/UX Highlights
+- **Compact design**: Small chatbox, optimized spacing
+- **Document upload**: ChatGPT-style paperclip button
+- **Theme toggle**: Seamless dark/light mode switching
+- **Auto-resize textarea**: Grows with input
+- **Markdown rendering**: Rich formatting for reports
+- **Copy/Download**: Save reports easily
+
+### 🔬 Research Workflow
+1. **Query decomposition**: Breaks complex questions into focused sub-tasks
+2. **Parallel search**: Searches multiple academic databases
+3. **Relevance ranking**: Prioritizes most relevant papers
+4. **Citation extraction**: Automatically formats references
+5. **Synthesis**: Combines findings into cohesive narrative
+
+### 📄 Document Intelligence
+- **Text extraction**: Multi-format support
+- **Smart summarization**: AI-generated overviews
+- **Genuineness scoring**: 1-10 authenticity rating
+- **Topic analysis**: Automatic subject extraction
+- **Reference extraction**: Finds citations in text
+
+---
+
+## 🐛 Troubleshooting
+
+### Server won't start
+- Check if port 5000 is available
+- Verify `.env` file exists with `GROQ_API_KEY`
+- Ensure all dependencies are installed
+
+### "Can't reach this page"
+- Make sure server is running (`python app.py`)
+- Try http://127.0.0.1:5000 instead of localhost
+
+### Document upload fails
+- File must be PDF, DOCX, or TXT
+- Maximum file size is 20MB
+- Check file isn't corrupted
+
+### No research results
+- Verify internet connection
+- Check Groq API key is valid
+- Academic APIs may be temporarily unavailable
+
+---
+
+## 📚 Dependencies
+
+Key Python packages:
+- `flask` - Web server
+- `langchain` - LLM framework
+- `langchain-groq` - Groq integration
+- `langgraph` - Workflow graphs
+- `PyPDF2` - PDF processing
+- `python-docx` - Word docs
+- `python-magic-bin` - File type detection
+- `requests` - HTTP client
+- `python-dotenv` - Environment variables
+
+See `requirements.txt` for complete list.
+
+---
+
+## 🎓 Educational Purpose
+
+This project was developed for academic coursework to demonstrate:
+- Multi-agent AI systems
+- LangGraph workflow design
+- Academic research automation
+- Document processing pipelines
+- Web application development
+- API integration
+
+---
+
+## 📄 License
+
+Educational project for college coursework. Feel free to learn from and extend the code.
+
+---
+
+## 🙏 Acknowledgments
+
+- **Groq** - Fast LLM inference
+- **LangChain** - Framework and tools
+- **Semantic Scholar** - Academic paper API
+- **arXiv** - Research paper repository
+
+---
+
+**Built with ❤️ for academic research automation**
