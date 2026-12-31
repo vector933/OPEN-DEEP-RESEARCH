@@ -27,11 +27,14 @@ A comprehensive academic research assistant powered by **LangGraph**, **Groq AI*
 - Document authenticity verification (genuineness score)
 - Ask questions about uploaded documents
 
-### 🤖 **LangGraph Multi-Agent Workflow**
-- **Planner Agent**: Breaks down research queries into sub-tasks
-- **Searcher Agent**: Searches academic databases and synthesizes findings
-- **Writer Agent**: Creates comprehensive, well-cited reports
+### 🤖 **LangGraph Multi-Agent Workflow & Fault Tolerance**
+- **Planner Agent**: Breaks down research queries into sub-tasks (with `_OutputFixingParser` self-healing on schema violations)
+- **Searcher Agent**: Searches academic databases and synthesizes findings with per-subtask retry logic
+- **Writer Agent**: Creates comprehensive, well-cited reports with retry protection
 - **Conversational Memory**: Context-aware follow-up questions
+- **Exponential Backoff Retries**: Absorbs transient network timeouts and API rate-limits
+- **Conditional Edge Early Stopping**: Short-circuits LangGraph execution directly to `END` on failure to save API tokens
+- **Stage-Aware Error Diagnostics**: Flask API reports precise failing stage (`planner`, `searcher`, `writer`) with user hints
 
 ### 💬 **Advanced Chat Features**
 - Persistent conversation history
@@ -93,7 +96,6 @@ MILESTONE 3/
 │
 ├── searcher_agent/
 │   ├── academic_agent.py          # Academic paper search
-│   ├── agent.py                   # Web search agent
 │   └── prompts.py                 # Search prompts
 │
 ├── writer_agent/
@@ -101,11 +103,11 @@ MILESTONE 3/
 │   └── prompts.py                 # Writing prompts
 │
 ├── templates/
-│   └── index_v2.html              # Web interface
+│   └── index.html                 # Web interface
 │
 ├── static/
-│   ├── style_v2.css               # Styling
-│   └── script_v2.js               # Frontend logic
+│   ├── style.css                  # Styling
+│   └── script.js                  # Frontend logic
 │
 ├── uploads/                        # Uploaded documents (auto-created)
 ├── research.db                     # SQLite database (auto-created)

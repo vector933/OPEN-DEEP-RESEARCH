@@ -3,7 +3,8 @@ Database Layer for Chat History Management
 ===========================================
 SQLite database for storing chat sessions and messages.
 """
-
+""" 
+copy->chatgpt->i want dbdiagram style code of this file ->dbdiagram.io->er diagram ->paper pen copy"""
 import sqlite3
 import json
 from datetime import datetime

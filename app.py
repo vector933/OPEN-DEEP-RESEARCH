@@ -19,7 +19,7 @@ from paper_fetcher import PaperFetcher
 load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = secrets.token_hex(16)
+app.secret_key = os.getenv("FLASK_SECRET_KEY", secrets.token_hex(16))
 
 # Configuration for session continuity
 CONTEXT_WINDOW_SIZE = int(os.getenv("CONTEXT_WINDOW_SIZE", "5"))  # Number of previous messages to include as context
@@ -43,7 +43,7 @@ paper_fetcher = PaperFetcher()
 @app.route('/')
 def index():
     """Render the main page."""
-    return render_template('index_v2.html')
+    return render_template('index.html')
 
 
 # ============================================================================
@@ -466,12 +466,33 @@ Format your response in clear, professional markdown. Be thorough but concise.""
         else:
             print("📝 Starting new conversation (no previous context)")
         
-        # Perform research with academic papers AND conversation context
-        final_report, papers = orchestrator.research(
-            user_query, 
-            conversation_history=conversation_history,
-            verbose=False
-        )
+        # Perform research with academic papers AND conversation context.
+        # RuntimeError is raised by workflow.py when a pipeline stage fails
+        # after all retries are exhausted; re-raised from orchestrator.research().
+        try:
+            final_report, papers = orchestrator.research(
+                user_query,
+                conversation_history=conversation_history,
+                verbose=False
+            )
+        except RuntimeError as pipeline_err:
+            # Structured pipeline failure — extract which stage failed
+            error_msg = str(pipeline_err)
+            import traceback
+            traceback.print_exc()
+            # Determine which pipeline stage failed for the frontend
+            stage = "unknown"
+            if error_msg.startswith("Planner"):
+                stage = "planner"
+            elif error_msg.startswith("Searcher"):
+                stage = "searcher"
+            elif error_msg.startswith("Writer"):
+                stage = "writer"
+            return jsonify({
+                'error': f'Research pipeline failed: {error_msg}',
+                'pipeline_stage': stage,
+                'suggestion': 'This may be a temporary API issue. Please try again in a moment.'
+            }), 500
         
         # Save to database
         db.add_message(chat_id, user_query, final_report)
@@ -515,7 +536,10 @@ Format your response in clear, professional markdown. Be thorough but concise.""
     except Exception as e:
         import traceback
         traceback.print_exc()
-        return jsonify({'error': f'An error occurred: {str(e)}'}), 500
+        return jsonify({
+            'error': f'An unexpected server error occurred: {str(e)}',
+            'suggestion': 'Please try again. If the problem persists, contact support.'
+        }), 500
 
 
 
