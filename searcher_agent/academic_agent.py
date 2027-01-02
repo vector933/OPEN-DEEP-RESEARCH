@@ -1,7 +1,6 @@
 """
 Academic Paper Search Agent
 ============================
-Replaces Tavily with academic paper search using Semantic Scholar and arXiv APIs.
 Provides proper citations and references.
 """
 
